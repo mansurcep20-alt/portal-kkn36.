@@ -1,0 +1,29 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --color-forest: #0a2e24;
+  --color-forest-2: #0f3f31;
+  --color-emerald: #0e7a54;
+  --color-emerald-dark: #0a5e41;
+  --color-gold: #c49a45;
+  --color-gold-soft: #e7cf95;
+  --color-mist: #f4f6f5;
+  --color-ink: #17231f;
+  --color-muted: #5a6964;
+  --color-line: #dfe5e2;
+}
+
+html { scroll-behavior: smooth; }
+body { @apply bg-white text-ink antialiased; }
+:focus-visible { outline: 3px solid var(--color-gold); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; animation: none !important; } }
+
+.wrap { @apply mx-auto w-full max-w-6xl px-5 sm:px-8; }
+@utility btn { @apply inline-flex items-center justify-center gap-2 rounded-sm px-5 py-3 text-sm font-semibold transition cursor-pointer disabled:opacity-60 disabled:cursor-wait; }
+.btn-primary { @apply btn bg-emerald text-white hover:bg-emerald-dark; }
+.btn-gold { @apply btn bg-gold text-forest hover:bg-gold-soft; }
+.btn-outline { @apply btn border border-current hover:bg-black/5; }
+.field { @apply w-full rounded-sm border border-line bg-white px-3 py-2.5 text-sm; }
+.label { @apply mb-1.5 block text-sm font-semibold; }
+.prose-text { @apply whitespace-pre-line leading-8 text-muted; }
